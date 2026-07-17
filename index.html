@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REVELADO — Laboratorio digital de fotografía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Laboratorio digital · rollo 01</div>
+  <h1>REVELADO</h1>
+  <p>Sube una foto y ajusta la exposición, el color y la textura en tiempo real, directamente en tu navegador. Nada se sube a ningún servidor.</p>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="frame">
+      <div class="sprockets" id="sprocketsL"></div>
+      <div class="canvas-wrap" id="dropArea">
+        <div class="dropzone" id="dropzone">
+          <div class="icon">◐</div>
+          <strong>Coloca tu foto en la mesa de luz</strong>
+          <span>Arrastra una imagen aquí o haz clic para elegir un archivo</span>
+        </div>
+        <canvas id="canvas"></canvas>
+      </div>
+      <input type="file" id="fileInput" accept="image/*">
+    </div>
+    <div class="stage-footer">
+      <span class="id" id="fileMeta">SIN CARGAR</span>
+      <div class="btn-row">
+        <button id="resetBtn" disabled>Restablecer</button>
+        <button id="newBtn" disabled>Nueva foto</button>
+        <button id="downloadBtn" class="primary" disabled>Descargar</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <p class="panel-title">Panel de revelado</p>
+    <p class="panel-sub">Los cambios se aplican al instante sobre el lienzo.</p>
+
+    <div class="group">
+      <div class="group-label">Emulsiones</div>
+      <div class="presets" id="presets">
+        <button class="preset-btn" data-preset="natural"><span class="swatch" style="background:#EDE3CF"></span>Natural</button>
+        <button class="preset-btn" data-preset="warm"><span class="swatch" style="background:#D98A3D"></span>Grano cálido</button>
+        <button class="preset-btn" data-preset="bw"><span class="swatch" style="background:#B9B2A3"></span>Blanco y negro</button>
+        <button class="preset-btn" data-preset="cool"><span class="swatch" style="background:#4C7FB0"></span>Cian nocturno</button>
+        <button class="preset-btn" data-preset="vintage"><span class="swatch" style="background:#8C6A3F"></span>Vintage 78</button>
+        <button class="preset-btn" data-preset="punch"><span class="swatch" style="background:#C4432B"></span>Alto contraste</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Exposición</div>
+      <div class="control">
+        <div class="control-head"><label>Exposición</label><span class="val" id="v-brightness">100%</span></div>
+        <input type="range" id="brightness" min="40" max="180" value="100">
+      </div>
+      <div class="control">
+        <div class="control-head"><label>Contraste</label><span class="val" id="v-contrast">100%</span></div>
+        <input type="range" id="contrast" min="40" max="180" value="100">
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Color</div>
+      <div class="control">
+        <div class="control-head"><label>Saturación</label><span class="val" id="v-saturate">100%</span></div>
+        <input type="range" id="saturate" min="0" max="200" value="100">
+      </div>
+      <div class="control">
+        <div class="control-head"><label>Temperatura</label><span class="val" id="v-temp">0</span></div>
+        <input type="range" id="temp" min="-50" max="50" value="0">
+      </div>
+      <div class="control">
+        <div class="control-head"><label>Matiz</label><span class="val" id="v-hue">0°</span></div>
+        <input type="range" id="hue" min="-180" max="180" value="0">
+      </div>
+      <div class="control">
+        <div class="control-head"><label>Sepia</label><span class="val" id="v-sepia">0%</span></div>
+        <input type="range" id="sepia" min="0" max="100" value="0">
+      </div>
+      <div class="control">
+        <div class="control-head"><label>Blanco y negro</label><span class="val" id="v-gray">0%</span></div>
+        <input type="range" id="gray" min="0" max="100" value="0">
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Textura</div>
+      <div class="control">
+        <div class="control-head"><label>Viñeta</label><span class="val" id="v-vignette">0%</span></div>
+        <input type="range" id="vignette" min="0" max="100" value="0">
+      </div>
+      <div class="control">
+        <div class="control-head"><label>Grano</label><span class="val" id="v-grain">0%</span></div>
+        <input type="range" id="grain" min="0" max="100" value="0">
+      </div>
+      <div class="control">
+        <div class="control-head"><label>Desenfoque</label><span class="val" id="v-blur">0px</span></div>
+        <input type="range" id="blur" min="0" max="10" value="0">
+      </div>
+      <div class="control toggle-row">
+        <label>Invertir colores</label>
+        <div class="switch" id="invertSwitch"></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <span>REVELADO — procesamiento 100% local</span>
+  <span id="clock"></span>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
